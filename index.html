@@ -84,11 +84,19 @@ p { margin: 0; }
 }
 .lang button[aria-pressed="true"] { background: var(--apricot); color: var(--on-apricot); }
 
+/* section menu */
+.menu { position: sticky; top: 0; z-index: 5; background: var(--night); border-block: 1px solid var(--line); }
+.menu .wrap { display: flex; gap: 1.5rem; overflow-x: auto; white-space: nowrap; padding-block: .75rem; scrollbar-width: none; }
+.menu .wrap::-webkit-scrollbar { display: none; }
+.menu a { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--haze); }
+.menu a:hover { color: var(--apricot); }
+main section, main .poets { scroll-margin-top: 3.2rem; }
+
 /* hero */
 .hero { display: flex; flex-direction: column; gap: 2rem; padding-block: 2rem 4rem; }
 .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem; }
 .hero-text { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
-h1 { font-size: clamp(3rem, 16.5vw, 9.5rem); font-stretch: 62.5%; font-weight: 900; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
+h1 { font-size: clamp(2.6rem, 14.6vw, 9.5rem); font-stretch: 62.5%; font-weight: 900; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
 .tagline { font-family: var(--display); font-stretch: 80%; font-style: normal; font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.2; }
 .lead { color: var(--haze); max-width: 34rem; }
 .hero figure { flex: 0 1 24rem; margin: 0; min-width: 0; }
@@ -177,9 +185,10 @@ section { padding-block: 4.5rem 0; }
 
 /* timeline */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .timeline time { font-family: var(--display); font-stretch: 65%; font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--apricot); font-variant-numeric: tabular-nums; }
 .timeline p { max-width: 40rem; min-width: 0; }
+.timeline time .hy { font-size: .55em; }
 
 .people-photo { margin: 0 0 2.5rem; max-width: 44rem; }
 .people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
@@ -211,6 +220,20 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
   <nav class="lang" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/hy.html" hreflang="hy" lang="hy">ՀԱՅ</a></nav>
   </div>
 </header>
+
+<nav class="menu" aria-label="Sections">
+  <div class="wrap">
+    <a href="#upcoming"><span class="en">Concert</span></a>
+    <a href="#about"><span class="en">The project</span></a>
+    <a href="#songs"><span class="en">Our best songs</span></a>
+    <a href="#story"><span class="en">Story</span></a>
+    <a href="#live"><span class="en">On stage</span></a>
+    <a href="#poets"><span class="en">Poets</span></a>
+    <a href="#people"><span class="en">People</span></a>
+    <a href="#watch"><span class="en">Videos</span></a>
+    <a href="#contact"><span class="en">Contact</span></a>
+  </div>
+</nav>
 
 <main id="top">
   <div class="wrap hero">
@@ -273,7 +296,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
     </div>
     <div class="prose">
       <p>
-        <span class="en">Levon Arevshatyan is an economist by profession. The repertoire of PROJECT LA consists only of his songs. It began with English-language poetry set to rock, and later moved through reggae, romance and urban folk.</span>
+        <span class="en">Levon Arevshatyan is an economist by profession. The repertoire of PROJECT LA consists only of his songs. As of the end of 2026, PROJECT LA has released more than 130 songs. It began with English-language poetry set to rock, and later moved through reggae, romance and urban folk.</span>
         
       </p>
       <p>
@@ -289,8 +312,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
 
   <section class="wrap" id="songs">
     <div class="head">
-      <p class="label"><span class="en">At every concert</span></p>
-      <h2><span class="en">The songs that are always played</span></h2>
+      <h2><span class="en">Our best songs</span></h2>
     </div>
     <ul class="setlist">
       <li><b><span class="en">Who Shall I Meet</span></b><span class="en">Ո՞վ կհանդիպի · Song of the Year 2019</span><span class="links"><a href="https://open.spotify.com/track/2npO4PvlRhDbw20ijZQ8uw" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/who-shall-i-meet/1393162453?i=1393162474" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=lYx1A2cDus0" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="who-shall-i-meet-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="en">Lyrics: Armenian, English, Russian</span></a><a href="who-shall-i-meet-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="en">Backing track (minus one)</span></a></span></li>
@@ -318,38 +340,38 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
       <h2><span class="en">The story so far</span></h2>
     </div>
     <ol class="timeline">
-      <li><time>2015</time><p>
-        <span class="en">PROJECT LA is founded in Yerevan. The first concert, on 3 December at the Yans club, is a closed evening for friends.</span>
-        </p></li>
-      <li><time>2016</time><p>
-        <span class="en">The first album, <em>Imitation</em>, comes out with eight songs in English. A second closed concert follows on 7 June at the Karen Demirchyan Sports and Concert Complex.</span>
-        </p></li>
-      <li><time>2017</time><p>
-        <span class="en">The first album in Armenian: four songs on poems by Vahan Teryan, «Իրիկնաժամ», «Երբ կյանքը սուր փշերով», «Ցանկություն» and «Կարոտ».</span>
-        </p></li>
-      <li><time>2019</time><p>
-        <span class="en">The first public concert, on 15 June at the Karen Demirchyan Complex, sells out ten days ahead. <em>Who Shall I Meet</em>, on the poem by Charents, is named Song of the Year.</span>
-        </p></li>
-      <li><time>2020</time><p>
-        <span class="en">One new album and eleven music videos.</span>
-        </p></li>
-      <li><time>2021</time><p>
-        <span class="en"><em>Requiem</em>, with words by Avet Barseghyan, is released in memory of those who fell in the forty-four-day war. On 5 June the band plays Gyumri, its first concert outside Yerevan; tickets go as soon as it is announced.</span>
-        </p></li>
-      <li><time>2022</time><p>
-        <span class="en"><em>In My Dreams</em> is named Song of the Year.</span>
-        </p></li>
-      <li><time>2023</time><p>
-        <span class="en"><em>Marionette</em> is named Song of the Year. On 15 December the band plays the Alex Theatre in Glendale, USA; the concert sells out two weeks ahead.</span>
-        </p></li>
-      <li><time>2024</time><p>
-        <span class="en"><em>The Story</em> is named Song of the Year.</span>
+      <li><time>2026</time><p>
+        <span class="en">On 3 October the band plays Arev Arena in Yerevan; the concert sells out a week ahead.</span>
         </p></li>
       <li><time>2025</time><p>
         <span class="en">The Armenian Music Academy names PROJECT LA Best Group-Project of the Year.</span>
         </p></li>
-      <li><time>2026</time><p>
-        <span class="en">On 3 October the band plays Arev Arena in Yerevan; the concert sells out a week ahead.</span>
+      <li><time>2024</time><p>
+        <span class="en"><em>The Story</em> is named Song of the Year.</span>
+        </p></li>
+      <li><time>2023</time><p>
+        <span class="en"><em>Marionette</em> is named Song of the Year. On 15 December the band plays the Alex Theatre in Glendale, USA; the concert sells out two weeks ahead.</span>
+        </p></li>
+      <li><time>2022</time><p>
+        <span class="en"><em>In My Dreams</em> is named Song of the Year.</span>
+        </p></li>
+      <li><time>2021</time><p>
+        <span class="en"><em>Requiem</em>, with words by Avet Barseghyan, is released in memory of those who fell in the forty-four-day war. On 5 June the band plays Gyumri, its first concert outside Yerevan; tickets go as soon as it is announced.</span>
+        </p></li>
+      <li><time>2020</time><p>
+        <span class="en">One new album and eleven music videos.</span>
+        </p></li>
+      <li><time>2019</time><p>
+        <span class="en">The first public concert, on 15 June at the Karen Demirchyan Complex, sells out ten days ahead. <em>Who Shall I Meet</em>, on the poem by Charents, is named Song of the Year.</span>
+        </p></li>
+      <li><time>2017</time><p>
+        <span class="en">The first album in Armenian: four songs on poems by Vahan Teryan, «Իրիկնաժամ», «Երբ կյանքը սուր փշերով», «Ցանկություն» and «Կարոտ».</span>
+        </p></li>
+      <li><time>2016</time><p>
+        <span class="en">The first album, <em>Imitation</em>, comes out with eight songs in English. A second closed concert follows on 7 June at the Karen Demirchyan Sports and Concert Complex.</span>
+        </p></li>
+      <li><time>2015</time><p>
+        <span class="en">PROJECT LA is founded in Yerevan. The first concert, on 3 December at the Yans club, is a closed evening for friends.</span>
         </p></li>
     </ol>
   </section>

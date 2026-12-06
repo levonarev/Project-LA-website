@@ -84,11 +84,19 @@ p { margin: 0; }
 }
 .lang button[aria-pressed="true"] { background: var(--apricot); color: var(--on-apricot); }
 
+/* section menu */
+.menu { position: sticky; top: 0; z-index: 5; background: var(--night); border-block: 1px solid var(--line); }
+.menu .wrap { display: flex; gap: 1.5rem; overflow-x: auto; white-space: nowrap; padding-block: .75rem; scrollbar-width: none; }
+.menu .wrap::-webkit-scrollbar { display: none; }
+.menu a { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--haze); }
+.menu a:hover { color: var(--apricot); }
+main section, main .poets { scroll-margin-top: 3.2rem; }
+
 /* hero */
 .hero { display: flex; flex-direction: column; gap: 2rem; padding-block: 2rem 4rem; }
 .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem; }
 .hero-text { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
-h1 { font-size: clamp(3rem, 16.5vw, 9.5rem); font-stretch: 62.5%; font-weight: 900; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
+h1 { font-size: clamp(2.6rem, 14.6vw, 9.5rem); font-stretch: 62.5%; font-weight: 900; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
 .tagline { font-family: var(--display); font-stretch: 80%; font-style: normal; font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.2; }
 .lead { color: var(--haze); max-width: 34rem; }
 .hero figure { flex: 0 1 24rem; margin: 0; min-width: 0; }
@@ -177,9 +185,10 @@ section { padding-block: 4.5rem 0; }
 
 /* timeline */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .timeline time { font-family: var(--display); font-stretch: 65%; font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--apricot); font-variant-numeric: tabular-nums; }
 .timeline p { max-width: 40rem; min-width: 0; }
+.timeline time .hy { font-size: .55em; }
 
 .people-photo { margin: 0 0 2.5rem; max-width: 44rem; }
 .people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
@@ -211,6 +220,20 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
   <nav class="lang" aria-label="Language"><a href="/" hreflang="en" lang="en">EN</a><a href="/hy.html" hreflang="hy" lang="hy" aria-current="page">ՀԱՅ</a></nav>
   </div>
 </header>
+
+<nav class="menu" aria-label="Sections">
+  <div class="wrap">
+    <a href="#upcoming"><span class="hy">Մոտակա համերգները</span></a>
+    <a href="#about"><span class="hy">Մեր մասին</span></a>
+    <a href="#songs"><span class="hy">Մեր լավագույն երգերը</span></a>
+    <a href="#story"><span class="hy">Խմբի պատմությունը</span></a>
+    <a href="#live"><span class="hy">Բեմերում</span></a>
+    <a href="#poets"><span class="hy">Բանաստեղծները</span></a>
+    <a href="#people"><span class="hy">Երաժիշտները</span></a>
+    <a href="#watch"><span class="hy">Տեսահոլովակները</span></a>
+    <a href="#contact"><span class="hy">Կապ</span></a>
+  </div>
+</nav>
 
 <main id="top">
   <div class="wrap hero">
@@ -254,27 +277,27 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
 
   <section class="wrap" id="upcoming">
     <div class="head">
-      <p class="label"><span class="hy">Առաջիկա համերգ</span></p>
+      <p class="label"><span class="hy">Մոտակա համերգները</span></p>
       <h2><span class="hy">Դեկտեմբերի 23-ին՝ Park Bridge-ում</span></h2>
     </div>
     <a class="poster" href="https://www.tomsarkgh.am/hy/event/51098/Project-LA.html" target="_blank" rel="noopener">
       <img src="photo-upcoming.jpg" width="1035" height="587" alt="PROJECT LA concert poster: Park Bridge, 23 December, 20:00">
     </a>
     <div class="upcoming-info">
-      <p><span class="hy"><strong>23 դեկտեմբերի 2026, 20:00</strong> · Park Bridge, Երևան</span></p>
+      <p><span class="hy"><strong>23 դեկտեմբերի 2026 թ., 20:00</strong> · Park Bridge, Երևան</span></p>
       <a class="btn" href="https://www.tomsarkgh.am/hy/event/51098/Project-LA.html" target="_blank" rel="noopener"><span class="hy">Գնել տոմս</span> →</a>
     </div>
   </section>
 
   <section class="wrap" id="about">
     <div class="head">
-      <p class="label"><span class="hy">Նախագիծը</span></p>
+      <p class="label"><span class="hy">Մեր մասին</span></p>
       <h2><span class="hy">Մեկ հեղինակ, բազում ձայներ</span></h2>
     </div>
     <div class="prose">
       <p>
         
-        <span class="hy">Լևոն Արևշատյանը մասնագիտությամբ տնտեսագետ է։ PROJECT LA-ի երգացանկը բաղկացած է բացառապես նրա երգերից։ Սկզբում խումբը ներկայացնում էր անգլալեզու պոեզիա ռոք ժանրի մեղեդիներով, ավելի ուշ՝ ռեգի, ռոմանս և քաղաքային ֆոլկ։</span>
+        <span class="hy">Լևոն Արևշատյանը մասնագիտությամբ տնտեսագետ է։ PROJECT LA-ի երգացանկը բաղկացած է բացառապես նրա երգերից։ 2026 թվականի վերջի դրությամբ PROJECT LA-ն թողարկել է ավելի քան 130 երգ։ Սկզբում խումբը ներկայացնում էր անգլալեզու պոեզիա ռոք ժանրի մեղեդիներով, ավելի ուշ՝ ռեգի, ռոմանս և քաղաքային ֆոլկ։</span>
       </p>
       <p>
         
@@ -289,14 +312,13 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
 
   <section class="wrap" id="songs">
     <div class="head">
-      <p class="label"><span class="hy">Բոլոր համերգներին</span></p>
-      <h2><span class="hy">Երգեր, որ միշտ հնչում են</span></h2>
+      <h2><span class="hy">Մեր լավագույն երգերը</span></h2>
     </div>
     <ul class="setlist">
-      <li><b><span class="hy">Ո՞վ կհանդիպի</span></b><span class="hy">«Տարվա երգ» 2019</span><span class="links"><a href="https://open.spotify.com/track/2npO4PvlRhDbw20ijZQ8uw" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/who-shall-i-meet/1393162453?i=1393162474" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=lYx1A2cDus0" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="who-shall-i-meet-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="who-shall-i-meet-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
-      <li><b><span class="hy">Լինես իմ երազում</span></b><span class="hy">«Տարվա երգ» 2022</span><span class="links"><a href="https://open.spotify.com/track/3Vyrqf5V8gvmpbopq1nf0f" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/in-my-dreams/1582802023?i=1582802030" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=1NVR7cF6geo" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="in-my-dreams-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="in-my-dreams-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
-      <li><b><span class="hy">Մարիոնետկա</span></b><span class="hy">«Տարվա երգ» 2023</span><span class="links"><a href="https://open.spotify.com/track/2aUISPMgdg0XsoiNHBhuWG" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/marionette/1654042147?i=1654042669" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=EJLDYktYtqo" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="marionette-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="marionette-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
-      <li><b><span class="hy">Իմ սեր</span></b><span class="hy">«Տարվա երգ» 2024</span><span class="links"><a href="https://open.spotify.com/track/6dUCVqufu54GDAG18WrFjM" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/the-story/1746754535?i=1746754884" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=QQjh2BmHv8I" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="the-story-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="the-story-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
+      <li><b><span class="hy">Ո՞վ կհանդիպի</span></b><span class="hy">«Տարվա երգ» 2019 թ.</span><span class="links"><a href="https://open.spotify.com/track/2npO4PvlRhDbw20ijZQ8uw" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/who-shall-i-meet/1393162453?i=1393162474" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=lYx1A2cDus0" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="who-shall-i-meet-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="who-shall-i-meet-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
+      <li><b><span class="hy">Լինես իմ երազում</span></b><span class="hy">«Տարվա երգ» 2022 թ.</span><span class="links"><a href="https://open.spotify.com/track/3Vyrqf5V8gvmpbopq1nf0f" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/in-my-dreams/1582802023?i=1582802030" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=1NVR7cF6geo" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="in-my-dreams-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="in-my-dreams-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
+      <li><b><span class="hy">Մարիոնետկա</span></b><span class="hy">«Տարվա երգ» 2023 թ.</span><span class="links"><a href="https://open.spotify.com/track/2aUISPMgdg0XsoiNHBhuWG" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/marionette/1654042147?i=1654042669" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=EJLDYktYtqo" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="marionette-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="marionette-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
+      <li><b><span class="hy">Իմ սեր</span></b><span class="hy">«Տարվա երգ» 2024 թ.</span><span class="links"><a href="https://open.spotify.com/track/6dUCVqufu54GDAG18WrFjM" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/the-story/1746754535?i=1746754884" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=QQjh2BmHv8I" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="the-story-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="the-story-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
       <li><b><span class="hy">Ինչի՞ համար</span></b><span class="links"><a href="https://open.spotify.com/track/42LLOFouXIt3EjVLVjcFao" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/what-for/1681021815?i=1681022118" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=J6bNOW3T2Jk" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="what-for-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="what-for-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
       <li><b><span class="hy">Փնտրում ես դու</span></b><span class="links"><a href="https://open.spotify.com/track/2x9GN30yglfIYjRpnrpT7G" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/searching-for/1447971660?i=1447971664" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=eO2hM1s9Baw" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="searching-for-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="searching-for-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
       <li><b><span class="hy">Աշնան մեղեդի</span></b><span class="links"><a href="https://open.spotify.com/track/0FwfIU7S401JX4Q5h1mPUa" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/am/album/an-autumn-melody/1393162455?i=1393163011" target="_blank" rel="noopener">Apple Music</a><a href="https://www.youtube.com/watch?v=S1mTdneL0a0" target="_blank" rel="noopener">YouTube</a></span><span class="links files"><a href="an-autumn-melody-lyrics.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hy">Խոսքեր՝ հայերեն, անգլերեն, ռուսերեն</span></a><a href="an-autumn-melody-minus.mp3" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="hy">Երգի նվագակցություն (մինուս)</span></a></span></li>
@@ -314,54 +336,54 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
 
   <section class="wrap" id="story">
     <div class="head">
-      <p class="label"><span class="hy">2015-ից ի վեր</span></p>
-      <h2><span class="hy">Պատմություն</span></h2>
+      <p class="label"><span class="hy">2015 թ.-ից ի վեր</span></p>
+      <h2><span class="hy">Խմբի պատմությունը</span></h2>
     </div>
     <ol class="timeline">
-      <li><time>2015</time><p>
-        
-        <span class="hy">PROJECT LA-ն հիմնադրվում է Երևանում։ Առաջին համերգը՝ դեկտեմբերի 3-ին «ՅԱՆՍ» ակումբում, փակ էր՝ ընկերների և ծանոթների համար։</span></p></li>
-      <li><time>2016</time><p>
-        
-        <span class="hy">Թողարկվում է առաջին ալբոմը՝ <em>Imitation</em>-ը՝ ութ անգլալեզու երգով։ Հունիսի 7-ին՝ երկրորդ փակ համերգը Կարեն Դեմիրճյանի անվան մարզահամերգային համալիրում։</span></p></li>
-      <li><time>2017</time><p>
-        
-        <span class="hy">Հայալեզու առաջին ալբոմը՝ չորս երգ Վահան Տերյանի բանաստեղծությունների հիման վրա՝ «Իրիկնաժամ», «Երբ կյանքը սուր փշերով», «Ցանկություն», «Կարոտ»։</span></p></li>
-      <li><time>2019</time><p>
-        
-        <span class="hy">Առաջին բաց համերգը՝ հունիսի 15-ին Կարեն Դեմիրճյանի անվան համալիրում. բոլոր տոմսերը վաճառվել էին տասը օր առաջ։ Չարենցի խոսքերով «Ո՞վ կհանդիպի»-ն արժանանում է «Տարվա երգ» մրցանակին։</span></p></li>
-      <li><time>2020</time><p>
-        
-        <span class="hy">Մեկ նոր ալբոմ և տասնմեկ տեսահոլովակ։</span></p></li>
-      <li><time>2021</time><p>
-        
-        <span class="hy">Քառասունչորսօրյա պատերազմի նահատակների հիշատակին թողարկվում է <em>«Ռեքվիեմ»</em>-ը՝ Ավետ Բարսեղյանի խոսքերով։ Հունիսի 5-ին՝ առաջին համերգը Երևանից դուրս՝ Գյումրիում. տոմսերը սպառվել էին հայտարարությունից անմիջապես հետո։</span></p></li>
-      <li><time>2022</time><p>
-        
-        <span class="hy">«Լինես իմ երազում» երգը ճանաչվում է «Տարվա երգ»։</span></p></li>
-      <li><time>2023</time><p>
-        
-        <span class="hy">«Մարիոնետկա» երգը ճանաչվում է «Տարվա երգ»։ Դեկտեմբերի 15-ին՝ համերգ ԱՄՆ-ում՝ Գլենդելի «Ալեքս» թատրոնում. բոլոր տոմսերը սպառվել էին երկու շաբաթ առաջ։</span></p></li>
-      <li><time>2024</time><p>
-        
-        <span class="hy">«Իմ սեր» երգը ճանաչվում է «Տարվա երգ»։</span></p></li>
-      <li><time>2025</time><p>
-        
-        <span class="hy">Հայկական երաժշտական ակադեմիան PROJECT LA-ն ճանաչում է «Տարվա լավագույն խումբ-նախագիծ»։</span></p></li>
-      <li><time>2026</time><p>
+      <li><time>2026<span class="hy"> թ.</span></time><p>
         
         <span class="hy">Հոկտեմբերի 3-ին՝ համերգ Երևանում՝ «Արև Արենայում». բոլոր տոմսերը սպառվել էին մեկ շաբաթ առաջ։</span></p></li>
+      <li><time>2025<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Հայկական երաժշտական ակադեմիան PROJECT LA-ն ճանաչում է «Տարվա լավագույն խումբ-նախագիծ»։</span></p></li>
+      <li><time>2024<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">«Իմ սեր» երգը ճանաչվում է «Տարվա երգ»։</span></p></li>
+      <li><time>2023<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">«Մարիոնետկա» երգը ճանաչվում է «Տարվա երգ»։ Դեկտեմբերի 15-ին՝ համերգ ԱՄՆ-ում՝ Գլենդելի «Ալեքս» թատրոնում. բոլոր տոմսերը սպառվել էին երկու շաբաթ առաջ։</span></p></li>
+      <li><time>2022<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">«Լինես իմ երազում» երգը ճանաչվում է «Տարվա երգ»։</span></p></li>
+      <li><time>2021<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Քառասունչորսօրյա պատերազմի նահատակների հիշատակին թողարկվում է <em>«Ռեքվիեմ»</em>-ը՝ Ավետ Բարսեղյանի խոսքերով։ Հունիսի 5-ին՝ առաջին համերգը Երևանից դուրս՝ Գյումրիում. տոմսերը սպառվել էին հայտարարությունից անմիջապես հետո։</span></p></li>
+      <li><time>2020<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Մեկ նոր ալբոմ և տասնմեկ տեսահոլովակ։</span></p></li>
+      <li><time>2019<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Առաջին բաց համերգը՝ հունիսի 15-ին Կարեն Դեմիրճյանի անվան համալիրում. բոլոր տոմսերը վաճառվել էին տասը օր առաջ։ Չարենցի խոսքերով «Ո՞վ կհանդիպի»-ն արժանանում է «Տարվա երգ» մրցանակին։</span></p></li>
+      <li><time>2017<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Հայալեզու առաջին ալբոմը՝ չորս երգ Վահան Տերյանի բանաստեղծությունների հիման վրա՝ «Իրիկնաժամ», «Երբ կյանքը սուր փշերով», «Ցանկություն», «Կարոտ»։</span></p></li>
+      <li><time>2016<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">Թողարկվում է առաջին ալբոմը՝ <em>Imitation</em>-ը՝ ութ անգլալեզու երգով։ Հունիսի 7-ին՝ երկրորդ փակ համերգը Կարեն Դեմիրճյանի անվան մարզահամերգային համալիրում։</span></p></li>
+      <li><time>2015<span class="hy"> թ.</span></time><p>
+        
+        <span class="hy">PROJECT LA-ն հիմնադրվում է Երևանում։ Առաջին համերգը՝ դեկտեմբերի 3-ին «ՅԱՆՍ» ակումբում, փակ էր՝ ընկերների և ծանոթների համար։</span></p></li>
     </ol>
   </section>
 
   <section class="wrap" id="live">
     <div class="head">
       <p class="label"><span class="hy">Համերգներ</span></p>
-      <h2><span class="hy">Բեմում</span></h2>
+      <h2><span class="hy">Բեմերում</span></h2>
     </div>
     <div class="concert">
       <h3><span class="hy">«Արև Արենա», Երևան</span></h3>
-      <p class="meta"><span class="hy">3 հոկտեմբերի 2026 · բոլոր տոմսերը սպառվել էին մեկ շաբաթ առաջ</span></p>
+      <p class="meta"><span class="hy">3 հոկտեմբերի 2026 թ. · բոլոր տոմսերը սպառվել էին մեկ շաբաթ առաջ</span></p>
       <div class="shots">
         <img src="photo-arev-stage.jpg" width="1080" height="720" alt="The band on stage under a PROJECT LA banner at Arev Arena" loading="lazy">
         <img src="photo-arev-singer.jpg" width="1080" height="720" alt="Gor Sujyan waving to the audience" loading="lazy">
@@ -372,7 +394,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
     </div>
     <div class="concert">
       <h3><span class="hy">«Ալեքս» թատրոն, Գլենդել, ԱՄՆ</span></h3>
-      <p class="meta"><span class="hy">15 դեկտեմբերի 2023 · բոլոր տոմսերը սպառվել էին երկու շաբաթ առաջ</span></p>
+      <p class="meta"><span class="hy">15 դեկտեմբերի 2023 թ. · բոլոր տոմսերը սպառվել էին երկու շաբաթ առաջ</span></p>
       <div class="shots">
         <img src="photo-alex-bow.jpg" width="1080" height="720" alt="The band taking a bow at the Alex Theatre" loading="lazy">
         <img src="photo-alex-thanks.jpg" width="1080" height="720" alt="The stage at the Alex Theatre at the end of the concert" loading="lazy">
@@ -381,7 +403,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
     </div>
     <div class="concert">
       <h3><span class="hy">Կարեն Դեմիրճյանի անվան համալիր, Երևան</span></h3>
-      <p class="meta"><span class="hy">15 հունիսի 2019 · առաջին բաց համերգը, անշլագ</span></p>
+      <p class="meta"><span class="hy">15 հունիսի 2019 թ. · առաջին բաց համերգը, անշլագ</span></p>
       <div class="shots">
         <img src="photo-y2019-stage.jpg" width="1080" height="720" alt="Gor Sujyan at the microphone at the 2019 Yerevan concert" loading="lazy">
         <img src="photo-y2019-ovation.jpg" width="1080" height="720" alt="The audience giving a standing ovation" loading="lazy">
@@ -401,7 +423,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
       <ul class="hy">
         <li>Վահան Տերյան</li><li>Եղիշե Չարենց</li><li>Համո Սահյան</li><li>Սիլվա Կապուտիկյան</li><li>Պարույր Սևակ</li>
         <li>Միսաք Մեծարենց</li><li>Ավետ Բարսեղյան</li><li>Լորդ Բայրոն</li><li>Էմիլի Դիքինսոն</li><li>Էդգար Ալլան Պո</li>
-        <li>Ջեֆ Լիմ</li><li>Վարդան Զադոյան</li><li>Գագիկ Նահապետյան</li><li>Ասթինե Քալաշյան</li><li>Անահիտ Բոստանջյան</li><li>Ռեդյարդ Քիփլինգ</li>
+        <li>Ջեֆ Լիմ</li><li>Վարդան Զադոյան</li><li>Գագիկ Նահապետյան</li><li>Ասթինե Կալաշյան</li><li>Անահիտ Բոստանջյան</li><li>Ռեդյարդ Քիփլինգ</li>
       </ul>
       <p>
         
@@ -413,7 +435,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
   <section class="wrap" id="people">
     <div class="head">
       <p class="label"><span class="hy">Բեմում և բեմից դուրս</span></p>
-      <h2><span class="hy">Կազմը</span></h2>
+      <h2><span class="hy">Երաժիշտները</span></h2>
     </div>
     <figure class="people-photo"><img src="photo-singers.jpg" width="1080" height="720" alt="Sona Shiroyan and Tehmine Arabachyan singing at a studio microphone" loading="lazy"><figcaption><span class="hy">Բեք վոկալիստներ Սոնա Շիրոյանը և Թեհմինե Արաբաչյանը։</span></figcaption></figure>
     <div class="people">
@@ -461,7 +483,7 @@ footer nav a { color: var(--moon); font-weight: 600; text-underline-offset: 4px;
   <section class="wrap" id="watch">
     <div class="head">
       <p class="label"><span class="hy">Դիտել</span></p>
-      <h2><span class="hy">Տեսահոլովակներ</span></h2>
+      <h2><span class="hy">Տեսահոլովակները</span></h2>
     </div>
     <div class="videos">
       <a href="https://www.youtube.com/watch?v=lYx1A2cDus0" target="_blank" rel="noopener">
