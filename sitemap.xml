@@ -4,10 +4,18 @@
     <loc>https://project.la/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://project.la/"/>
     <xhtml:link rel="alternate" hreflang="hy" href="https://project.la/hy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://project.la/ru.html"/>
   </url>
   <url>
     <loc>https://project.la/hy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://project.la/"/>
     <xhtml:link rel="alternate" hreflang="hy" href="https://project.la/hy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://project.la/ru.html"/>
+  </url>
+  <url>
+    <loc>https://project.la/ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://project.la/"/>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://project.la/hy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://project.la/ru.html"/>
   </url>
 </urlset>
